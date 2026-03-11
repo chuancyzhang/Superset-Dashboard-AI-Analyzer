@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>分析 Superset 看板</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <span class="title">Superset 看板数据智能分析</span>
+        <div class="links">
+          <a class="link" href="data.html" target="_blank">查看发送数据</a>
+          <a class="link" href="options.html" target="_blank">配置</a>
+        </div>
+      </div>
+      <!-- Removed actions section -->
+      <div id="chartSelectControls" class="chart-select-controls">
+        <button id="selectAllChartsBtn" class="btn ghost">全选</button>
+        <button id="analyzeSelectedChartsBtn" class="btn accent">分析已选择</button>
+      </div>
+      <div class="toolbar">
+        <div class="history-controls">
+          <button id="toggleHistoryBtn" class="btn ghost">查看历史</button>
+          <button id="clearHistoryBtn" class="btn ghost">清空历史</button>
+        </div>
+        <button id="extractPageDataBtn" class="btn ghost">提取页面数据</button>
+      </div>
+      <div id="status" class="status"></div>
+      <div id="result" class="result card" hidden></div>
+      <div id="chartSelectPanel" class="chart-select-panel card"></div>
+      <div id="historyPanel" class="history-panel card" hidden></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+  </html>

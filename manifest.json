@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Superset 看板数据智能分析",
+  "version": "0.1.0",
+  "description": "读取 Superset 看板展示数据，调用大模型进行分析并输出结论。",
+  "action": {
+    "default_title": "分析 Superset 看板",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/superset/*",
+        "http://*/superset/*",
+        "https://*/api/v1/dashboard/*",
+        "http://*/api/v1/dashboard/*",
+        "*://*/superset/dashboard/*"
+      ],
+      "js": ["src/contentScript.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+
